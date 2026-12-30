@@ -2,15 +2,24 @@
 <html lang="en">
   <head>
   <meta charset="UTF-8" />
-  <link rel="icon" href="/favicon.ico" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Isaac Portfolio</title>
-  <meta name="description" content="Isaac Onodjaefe – App & Web Developer. Portfolio showcasing modern web and mobile projects, skills, and contact info." />
+  <title>Isaac Onodjaefe-Wanogho | Mechatronics Engineering</title>
+  <meta name="description" content="Isaac Onodjaefe-Wanogho – Mechatronics Engineering undergraduate working in industrial automation, embedded systems and software. Experience, projects, skills and contact info." />
   <meta name="author" content="Isaac Onodjaefe" />
-  <meta name="keywords" content="Isaac Onodjaefe, Portfolio, Web Developer, Mobile Developer, React, Flutter, TypeScript, Node.js, Firebase" />
+  <meta name="keywords" content="Isaac Onodjaefe-Wanogho, Portfolio, Mechatronics Engineering, Industrial Automation, Embedded Systems, ESP32, Flutter, Python" />
+  <script>
+    // Lets entrances start hidden when motion is allowed; shows everything if the scripts never arrive
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('motion-ok');
+      setTimeout(function () {
+        if (!document.querySelector('[data-shown]')) document.documentElement.classList.remove('motion-ok');
+      }, 6000);
+    }
+  </script>
   </head>
   <body>
     <div id="root"></div>

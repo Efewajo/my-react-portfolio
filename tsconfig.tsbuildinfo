@@ -1,1 +1,1 @@
-{"root":["./src/app.tsx","./src/routes.tsx","./src/main.tsx","./src/pages/home.tsx"],"version":"5.8.3"}
+{"root":["./src/app.tsx","./src/routes.tsx","./src/data.ts","./src/main.tsx","./src/components/accessgatedrawing.tsx","./src/components/bottlingline.tsx","./src/components/lensdrawing.tsx","./src/components/projecticon.tsx","./src/components/projects.tsx","./src/components/rollingword.tsx","./src/components/topbar.tsx","./src/motion/scrolleffects.tsx","./src/motion/signalwire.tsx","./src/motion/gsap.ts","./src/pages/home.tsx"],"version":"5.8.3"}

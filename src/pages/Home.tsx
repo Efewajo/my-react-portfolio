@@ -1,291 +1,215 @@
-import { useState, useEffect } from 'react';
-import {
-  FaReact, FaNodeJs, FaAndroid, FaHtml5, FaCss3Alt, FaDatabase,
-  FaInstagram, FaLinkedin, FaWhatsapp,  FaUserAstronaut,
-  FaHome, FaHeart, FaShoppingCart, FaUser
-} from 'react-icons/fa';
-import {
-  SiFlutter, SiTypescript, SiMongodb, SiTailwindcss, SiFirebase
-} from 'react-icons/si';
-import { FaXTwitter } from "react-icons/fa6";
+import { useEffect } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
+import { FaEnvelope, FaGithub, FaInstagram, FaLinkedinIn, FaPhoneAlt, FaWhatsapp } from 'react-icons/fa';
+import AccessGateDrawing from '../components/AccessGateDrawing';
+import BottlingLine from '../components/BottlingLine';
+import LensDrawing from '../components/LensDrawing';
+import Projects from '../components/Projects';
+import RollingWord from '../components/RollingWord';
+import TopBar from '../components/TopBar';
+import { coursework, experience, rollingWords, skillGroups } from '../data';
+import ScrollEffects from '../motion/ScrollEffects';
+import SignalWire from '../motion/SignalWire';
+
+const contacts = [
+  { icon: <FaEnvelope />, label: 'Email', value: 'isaacwanogho@gmail.com', href: 'mailto:isaacwanogho@gmail.com' },
+  { icon: <FaPhoneAlt />, label: 'Phone', value: '+234 901 264 7010', href: 'tel:+2349012647010' },
+  { icon: <FaWhatsapp />, label: 'WhatsApp', value: 'Send a message', href: 'https://wa.me/2349012647010' },
+  { icon: <FaLinkedinIn />, label: 'LinkedIn', value: 'Isaac Wanogho', href: 'https://www.linkedin.com/in/isaac-wanogho-714b46265' },
+  { icon: <FaGithub />, label: 'GitHub', value: 'Efewajo', href: 'https://github.com/Efewajo' },
+  { icon: <FaInstagram />, label: 'Flex Media', value: '@flexmedia03', href: 'https://instagram.com/flexmedia03' },
+];
+
+const headline = ['I make machines,', 'circuits and code', 'work together.'];
+
+/** Content column. The left padding leaves room for the wire. */
+const column = 'mx-auto w-full max-w-[82rem] pl-12 pr-5 sm:pl-20 sm:pr-8';
+
+function Title({ children }: { children: ReactNode }) {
+  return (
+    <div className="relative">
+      <span data-node="" aria-hidden="true" className="node absolute -left-[33px] top-2.5 z-20 size-3.5 rounded-full border-2 border-current bg-paper sm:-left-[54px] sm:top-3 lg:top-5" />
+      <h2 data-reveal="title" className="overflow-hidden pb-[0.12em]"><span className="block">{children}</span></h2>
+    </div>
+  );
+}
 
 export default function HomePage() {
-  // State for mobile menu
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  // Effects for menu behavior
+  // Scroll to the section when the page is opened at a link such as #projects
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : '';
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && menuOpen) setMenuOpen(false);
-    };
-    const onResize = () => {
-      if (window.innerWidth >= 768 && menuOpen) setMenuOpen(false);
-    };
-    window.addEventListener('keydown', onKey);
-    window.addEventListener('resize', onResize);
-    return () => {
-      window.removeEventListener('keydown', onKey);
-      window.removeEventListener('resize', onResize);
-    };
-  }, [menuOpen]);
-
-  // Tech grid and projects
-  const techGrid = [
-    [<FaReact className="text-sky-500 text-4xl" />, 'React'],
-    [<SiFlutter className="text-blue-500 text-4xl" />, 'Flutter'],
-    [<FaNodeJs className="text-green-600 text-4xl" />, 'Node.js'],
-    [<SiTypescript className="text-blue-600 text-4xl" />, 'TypeScript'],
-    [<FaAndroid className="text-green-500 text-4xl" />, 'Android'],
-    [<FaHtml5 className="text-orange-500 text-4xl" />, 'HTML5'],
-    [<FaCss3Alt className="text-blue-500 text-4xl" />, 'CSS3'],
-    [<SiMongodb className="text-green-700 text-4xl" />, 'MongoDB'],
-    [<SiFirebase className="text-yellow-500 text-4xl" />, 'Firebase'],
-    [<SiTailwindcss className="text-cyan-500 text-4xl" />, 'TailwindCSS'],
-    [<FaDatabase className="text-gray-600 text-4xl" />, 'Databases'],
-  ];
-
-  const projects = [
-  ['Portfolio Website', 'React, TypeScript, Vite', 'A fast, modern portfolio to showcase my work and skills.'],
-  ['Task Manager App', 'Flutter, Firebase', 'A cross-platform app for managing daily tasks and productivity.'],
-  ['Cake Website', 'Html, Tailwind, JavaScript', 'A beautiful cake shop website with online ordering, gallery, and custom cake requests.'],
-  ];
+    const id = window.location.hash.replace(/^#\/?/, '');
+    if (!id) return;
+    const scroll = () => document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
+    scroll();
+    // Text reflows when the web fonts arrive, so line the section up again
+    document.fonts.ready.then(scroll);
+  }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-b from-gray-100 to-gray-200 text-gray-900">
-          {/* ================= HEADER ================= */}
-          <header className="fixed top-0 left-0 w-full z-30 bg-white/80 border-b shadow-sm backdrop-blur">
-            <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-              {/* Logo & Title */}
-              <div className="flex items-center gap-3">
-                <span className="text-3xl text-gray-700"><FaUserAstronaut /></span>
-                <span className="font-bold text-xl text-gray-800">Isaac Portfolio</span>
-              </div>
-              {/* Desktop Navigation */}
-              <nav className="hidden md:flex gap-8 items-center">
-                <a href="#projects" className="hover:text-gray-700 transition">Projects</a>
-                <a href="#skills" className="hover:text-gray-700 transition">Skills</a>
-                <a href="#contact" className="hover:text-gray-700 transition">Contact</a>
-                <a
-                  href="./Onodjaefe Wanogho Isaac CV.pdf"
-                  className="inline-block px-5 py-2 rounded-lg bg-gradient-to-r from-gray-500 to-gray-700 text-white text-sm shadow-lg border border-gray-500"
-                >
-                  Download CV
-                </a>
-              </nav>
-              {/* Hamburger for mobile */}
-              <button
-                aria-label="Open menu"
-                aria-expanded={menuOpen ? 'true' : 'false'}
-                onClick={() => setMenuOpen(prev => !prev)}
-                className="md:hidden p-2 text-2xl"
-                type="button"
-              >
-                {menuOpen ? "✖" : "☰"}
-              </button>
+    <div id="top" className="font-sans">
+      <TopBar />
+      <main>
+        <div className="mx-auto grid w-full max-w-[82rem] items-center gap-x-10 gap-y-12 px-5 pb-16 pt-28 sm:px-8 lg:min-h-[min(100svh,54rem)] lg:grid-cols-[1fr_1.05fr]">
+          <div>
+            <h1 className="text-[clamp(1.6rem,8.6vw,4.5rem)] leading-[0.98] tracking-[-0.035em] lg:text-[clamp(2.25rem,4vw,3.5rem)]">
+              {headline.map((line, i) => (
+                <span key={line} className="-mb-[0.1em] block overflow-hidden pb-[0.18em]">
+                  <span className="headline-line block" style={{ '--i': i } as CSSProperties}>{line} </span>
+                </span>
+              ))}
+            </h1>
+            <div data-reveal="rise" className="mt-6 text-xl leading-snug text-ink-soft sm:text-2xl">
+              <p className="text-balance">Mechatronics Engineering undergraduate working on</p>
+              <div className="font-medium"><RollingWord words={rollingWords} /></div>
             </div>
-
-            {/* Mobile Dropdown Navigation */}
-            <div
-              data-mobile-menu
-              className={`md:hidden z-30 transition-max-height duration-300 overflow-hidden ${menuOpen ? 'max-h-[240px]' : 'max-h-0'}`}
-            >
-              <div className="bg-white border-t px-6 py-4 flex flex-col gap-4">
-                <a href="#projects" onClick={() => setMenuOpen(false)} className="py-2">Projects</a>
-                <a href="#skills" onClick={() => setMenuOpen(false)} className="py-2">Skills</a>
-                <a href="#contact" onClick={() => setMenuOpen(false)} className="py-2">Contact</a>
-                <a
-                  href="./Onodjaefe Wanogho Isaac CV.pdf"
-                  onClick={() => setMenuOpen(false)}
-                  className="inline-block px-5 py-2 rounded-lg bg-gradient-to-r from-gray-500 to-gray-700 text-white text-sm shadow-lg border border-gray-500 text-center"
-                >
-                  Download CV
-                </a>
-              </div>
+            <div data-reveal="rise" className="mt-8 flex flex-wrap gap-3">
+              <a href="#contact" className="btn btn-solid">Contact me</a>
+              <a href="#projects" className="btn btn-line">See projects</a>
             </div>
-          </header>
-
-          {/* ================= MAIN ================= */}
-          <main className="pt-32 flex-1 text-gray-900">
-            {/* ---------- HERO SECTION ---------- */}
-            <section className="w-full max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-              {/* Hero Text */}
-              <div>
-                <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight">
-                  Hi, I'm <span className="text-gray-700">Isaac Onodjaefe</span> <br />
-                  App & Web Developer
-                </h1>
-                <p className="mt-6 sm:mt-8 text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-                  I craft scalable, modern applications for web and mobile. With a passion for clean UI, smooth UX, and problem solving — I bring ideas to life and collaborate with forward-thinking teams.
-                </p>
-
-                {/* Call-to-Action Buttons */}
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <a href="#contact" className="px-6 py-3 rounded-lg bg-gradient-to-r from-gray-500 to-gray-700 text-white shadow-lg font-medium hover:scale-105 transition-transform duration-200 border border-gray-500">
-                    📧 Contact Me
-                  </a>
-                  <a href="#projects" className="px-6 py-3 rounded-lg border-2 border-gray-500 text-gray-800 bg-white font-medium shadow hover:bg-gray-200 hover:scale-105 transition-transform duration-200">
-                    💼 View Projects
-                  </a>
-                </div>
-              </div>
-
-              {/* Hero Tech Preview / Realistic App Skeleton */}
-              <div className="flex justify-center">
-                <div className="rounded-2xl border p-6 shadow-xl bg-white flex flex-col items-center w-[400px] sm:w-[480px] md:w-[560px]">
-                  <div className="flex gap-6">
-                    {/* Background tilted phone (now inside the box, visually toward the edge) */}
-                    <div className="hidden sm:block w-36 h-64 bg-white rounded-3xl shadow-2xl border transform -rotate-12 translate-x-[-20px]" aria-hidden>
-                      <div className="p-4 flex flex-col h-full">
-                        <div className="h-8 bg-gradient-to-r from-[#FFCC00] to-[#FFC727] rounded-lg mb-3"></div>
-                        <div className="h-6 bg-[#EAEAEA] rounded-md mb-3"></div>
-                        <div className="flex-1 space-y-2">
-                          <div className="h-12 bg-gradient-to-br from-[#FFF9E0] to-[#FFCC00] rounded-lg"></div>
-                          <div className="h-12 bg-gradient-to-br from-[#FFE5D2] to-[#FF5A1F] rounded-lg"></div>
-                          <div className="h-12 bg-gradient-to-br from-[#F9F9F9] to-[#E0E0E0] rounded-lg"></div>
-                        </div>
-                        <div className="mt-3 flex justify-around text-[#DADADA] text-lg">
-                          <span><FaHome /></span>
-                          <span><FaHeart /></span>
-                          <span><FaShoppingCart /></span>
-                          <span><FaUser /></span>
-                        </div>
-                      </div>
-                    </div>
-                    {/* Foreground phone - Old Skeleton UI */}
-                    <div className="rounded-2xl border p-6 shadow-xl bg-white max-w-xs">
-                      {/* App Title */}
-                      <div className="h-6 w-28 bg-gray-200 rounded animate-pulse mb-4"></div>
-
-                      {/* Search Bar */}
-                      <div className="h-10 rounded-xl bg-gray-100 animate-pulse mb-6"></div>
-
-                      {/* Categories */}
-                      <div className="flex gap-3 mb-6">
-                        <div className="flex flex-col items-center">
-                          <div className="w-14 h-14 rounded-full bg-yellow-200 animate-pulse"></div>
-                          <div className="mt-2 h-3 w-10 bg-gray-200 rounded animate-pulse"></div>
-                        </div>
-                        <div className="flex flex-col items-center">
-                          <div className="w-14 h-14 rounded-full bg-gray-100 animate-pulse"></div>
-                          <div className="mt-2 h-3 w-12 bg-gray-200 rounded animate-pulse"></div>
-                        </div>
-                        <div className="flex flex-col items-center">
-                          <div className="w-14 h-14 rounded-full bg-gray-100 animate-pulse"></div>
-                          <div className="mt-2 h-3 w-12 bg-gray-200 rounded animate-pulse"></div>
-                        </div>
-                      </div>
-
-                      {/* Pizza Card */}
-                      <div className="p-4 rounded-xl border shadow-sm flex gap-4">
-                        <div className="w-20 h-20 rounded-full bg-gray-200 animate-pulse"></div>
-                        <div className="flex-1">
-                          <div className="h-4 w-28 bg-gray-200 rounded animate-pulse mb-2"></div>
-                          <div className="h-3 w-24 bg-gray-100 rounded animate-pulse mb-2"></div>
-                          <div className="h-4 w-16 bg-yellow-200 rounded animate-pulse"></div>
-                        </div>
-                      </div>
-
-                      {/* Order Button */}
-                      <div className="mt-6 h-12 w-full rounded-xl bg-yellow-200 animate-pulse"></div>
-                    </div>
-                  </div>
-                  {/* Tech badges below phone preview */}
-                  <div className="mt-6 grid grid-cols-2 gap-3 w-full">
-                    {[
-                      [<FaReact className="text-sky-500 text-xl" />, "React.js"],
-                      [<SiFlutter className="text-blue-500 text-xl" />, "Flutter"],
-                      [<FaNodeJs className="text-green-600 text-xl" />, "Node.js"],
-                      [<SiTypescript className="text-blue-600 text-xl" />, "TypeScript"],
-                      [<FaAndroid className="text-green-500 text-xl" />, "Android"],
-                      [<SiTailwindcss className="text-cyan-500 text-xl" />, "Tailwind CSS"],
-                    ].map(([icon, label], idx) => (
-                      <div
-                        key={idx}
-                        className="flex items-center gap-3 p-2 bg-gray-50 rounded-md shadow-sm hover:shadow-md transition"
-                      >
-                        {icon}
-                        <span className="text-sm font-medium">{label}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            {/* ---------- SKILLS SECTION ---------- */}
-            <section id="skills" className="mt-24 bg-gradient-to-b from-white to-slate-50 py-16">
-              <div className="max-w-7xl mx-auto px-6 text-center">
-                <h2 className="text-3xl sm:text-4xl font-bold">Skills & Technologies</h2>
-                <p className="mt-2 text-slate-600 text-base sm:text-lg">
-                  Full-stack developer specializing in mobile & web development.
-                </p>
-
-                <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
-                  {techGrid.map(([icon, label], idx) => (
-                    <div key={idx} className="p-4 border rounded-xl bg-gray-50 shadow-sm hover:shadow-md transition flex flex-col items-center">
-                      {icon}
-                      <div className="mt-3 font-medium text-sm sm:text-base">{label}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </section>
-
-            {/* ---------- PROJECTS SECTION ---------- */}
-            <section id="projects" className="mt-20 py-12">
-              <div className="max-w-7xl mx-auto text-center px-6">
-                <h3 className="text-3xl sm:text-4xl font-bold">Featured Projects</h3>
-                <p className="mt-2 text-slate-600 text-base sm:text-lg">
-                  A selection of my recent work in web and mobile development.
-                </p>
-
-                <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                  {/* Food Runs App Card (matches rest) */}
-                  {[[' Food Runs ', 'Flutter, Firebase, Tailwind', 'A modern food delivery app with dark theme UI, real-time ordering, Firebase backend, and smooth UX — designed to make ordering your favorite meals fast and seamless.'],
-                    ...projects].map(([title, tech, desc],) => (
-                    <div key={title} className="p-6 rounded-2xl bg-gradient-to-br from-gray-900 via-gray-800 to-gray-700 text-white shadow-xl hover:shadow-2xl transition text-left flex flex-col">
-                      <div className="font-bold text-xl mb-2">{title}</div>
-                      <div className="text-sm text-gray-300 mb-4">{tech}</div>
-                      <div className="text-base leading-relaxed text-gray-200 mb-4">{desc}</div>
-                      <div className="mt-auto">
-                        <a
-                          href={title === 'Cake Website' ? 'https://efewajo.github.io/Diajj-Cakes/index.html' : '#'}
-                          target={title === 'Cake Website' ? '_blank' : undefined}
-                          rel={title === 'Cake Website' ? 'noopener noreferrer' : undefined}
-                          className="inline-block px-5 py-2 rounded-lg bg-gradient-to-r from-gray-600 to-gray-500 text-white text-sm font-medium shadow hover:scale-105 transition-transform duration-200"
-                        >
-                          🔍 View Details
-                        </a>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </section>
-
-            {/* ---------- CONTACT ANCHOR ---------- */}
-            <div id="contact" className="pt-12"></div>
-          </main>
-
-          {/* ================= FOOTER ================= */}
-          <footer className="border-t bg-white mt-12">
-            <div className="max-w-7xl mx-auto px-6 py-12 flex flex-col items-center text-center gap-6">
-              <div className="font-semibold text-lg flex items-center gap-2">
-                🚀 Isaac Portfolio
-              </div>
-              <p className="text-base text-slate-500">
-                App & Web Developer — Open to new opportunities
-              </p>
-              <div className="flex gap-6 justify-center mt-2">
-                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="text-2xl text-gray-600 hover:text-pink-500 transition-colors duration-200"><FaInstagram /></a>
-                <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X" className="text-2xl text-gray-600 hover:text-black transition-colors duration-200"><FaXTwitter /></a>
-                <a href="https://wa.me/+2349012647010" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="text-2xl text-gray-600 hover:text-green-500 transition-colors duration-200"><FaWhatsapp /></a>
-                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-2xl text-gray-600 hover:text-blue-600 transition-colors duration-200"><FaLinkedin /></a>
-              </div>
-              <div className="text-sm text-slate-400">&copy; {new Date().getFullYear()} Isaac Portfolio. All rights reserved.</div>
-            </div>
-          </footer>
+          </div>
+          <AccessGateDrawing />
         </div>
-      );
+
+        <div className="relative">
+          <SignalWire />
+
+          <div className="bg-sheet">
+            <p data-reveal="rise" className={`${column} py-16 text-2xl font-light leading-snug sm:py-24 sm:text-4xl sm:leading-snug`}>
+              I study at Bowen University and have 2–3 years of prior experience as an industrial and automation engineer. I also founded Flex Media, a photography and videography brand.
+            </p>
+          </div>
+
+          <div className="on-ink overflow-hidden bg-night text-white">
+            <section id="experience" className={`${column} pb-14 pt-20 sm:pt-28`}>
+              <Title>Experience</Title>
+              <ol className="mt-10">
+                {experience.map(({ role, org, place, points }) => (
+                  <li key={role} data-reveal="rise" className="grid gap-x-12 gap-y-3 border-t border-white/25 py-8 md:grid-cols-[1fr_1.4fr]">
+                    <div>
+                      <h3 className="text-2xl">{role}</h3>
+                      {org && <p className="mt-2 font-medium">{org}</p>}
+                      {place && <p className="text-line">{place}</p>}
+                    </div>
+                    <ul className="max-w-[60ch] space-y-2 text-lg">
+                      {points.map(point => <li key={point}>{point}</li>)}
+                    </ul>
+                  </li>
+                ))}
+              </ol>
+            </section>
+            <div className="relative z-20 bg-night pb-16"><BottlingLine /></div>
+          </div>
+
+          <section id="projects" className={`${column} py-20 sm:py-28`}>
+            <Title>Projects</Title>
+            <div className="mt-8"><Projects /></div>
+          </section>
+
+          <div className="on-ink overflow-hidden bg-night text-white">
+            <section id="flex-media" className={`${column} grid items-center gap-12 py-20 sm:py-28 md:grid-cols-[1.2fr_1fr]`}>
+              <div>
+                <Title>Flex Media</Title>
+                <p data-reveal="rise" className="mt-6 max-w-[46ch] text-xl leading-relaxed">
+                  My photography and videography brand, covering events, portraits and client reels since 2023.
+                </p>
+                <p data-reveal="rise" className="mt-4 max-w-[52ch] text-line">
+                  I edit in Premiere Pro, grade in DaVinci Resolve and build After Effects automation scripts for logo reveals and vertical ads.
+                </p>
+                <div data-reveal="rise" className="mt-8">
+                  <a href="https://flex-media-nine.vercel.app" target="_blank" rel="noopener noreferrer" className="btn btn-light">Visit Flex Media</a>
+                </div>
+              </div>
+              <div className="mx-auto w-full max-w-72 md:max-w-none"><LensDrawing /></div>
+            </section>
+          </div>
+
+          <div className="bg-sheet">
+            <section id="skills" className={`${column} py-20 sm:py-28`}>
+              <Title>Skills</Title>
+              <dl className="mt-10">
+                {skillGroups.map(([title, items]) => (
+                  <div key={title} data-reveal="rise" className="grid gap-x-12 gap-y-3 border-t border-line py-6 md:grid-cols-[1fr_2fr]">
+                    <dt className="text-lg font-medium">{title}</dt>
+                    <dd>
+                      <ul className="flex flex-wrap gap-2">
+                        {items.map(item => (
+                          <li key={item} className="rounded-full bg-paper px-4 py-1.5 text-[0.9375rem] transition-colors duration-300 hover:bg-ink hover:text-white">{item}</li>
+                        ))}
+                      </ul>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          </div>
+
+          <section id="education" className={`${column} py-20 sm:py-28`}>
+            <Title>Education</Title>
+            <div className="mt-8 grid gap-12 md:grid-cols-[1.5fr_1fr] md:gap-16">
+              <div data-reveal="rise">
+                <h3 className="text-2xl">B.Eng. Mechatronics Engineering</h3>
+                <p className="mt-1 text-ink-soft">Bowen University, Iwo</p>
+                <p className="mt-6 font-medium">Coursework</p>
+                <ul className="mt-2 grid gap-x-10 border-t border-line sm:grid-cols-2">
+                  {coursework.map(course => <li key={course} className="border-b border-line py-2">{course}</li>)}
+                </ul>
+              </div>
+              <div className="space-y-8">
+                <div data-reveal="rise">
+                  <h3 className="text-xl">Courses</h3>
+                  <p className="mt-2">DataCamp: supervised machine learning with scikit-learn; Python and NumPy fundamentals.</p>
+                </div>
+                <div data-reveal="rise">
+                  <h3 className="text-xl">Leadership and activities</h3>
+                  <p className="mt-2">Lead Photographer, Bowen University Publicity Unit.</p>
+                  <p className="mt-2">Took part in structured 30-day Flutter challenges with GDG on Campus Bowen University.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="contact" className={`${column} scroll-mt-10 pb-20 pt-10 sm:pb-28`}>
+            <div className="relative">
+              <span data-node="" aria-hidden="true" className="node absolute -left-[33px] top-2.5 z-20 size-3.5 rounded-full border-2 border-current bg-paper sm:-left-[54px] sm:top-4" />
+              <h2 data-reveal="rise" className="max-w-[24ch] !font-sans !text-[clamp(1.75rem,3.4vw,2.75rem)] !font-light !leading-tight">
+                Have a role, a project or a shoot in mind? I’d like to hear about it.
+              </h2>
+            </div>
+            <div data-reveal="rise" className="mt-8">
+              <a href="mailto:isaacwanogho@gmail.com" className="btn btn-solid">Send me an email</a>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      {/* The wire turns the corner here, runs along the line and switches the icons on */}
+      <footer className="mx-auto w-full max-w-[82rem] px-5 sm:px-8">
+        <div data-node="" className="wire-end relative border-t-2 border-line">
+          <span aria-hidden="true" className="wire-run absolute -top-[3px] left-0 h-1 w-full bg-signal" />
+          <ul className="grid gap-x-6 gap-y-6 py-10 sm:grid-cols-2 lg:grid-cols-3">
+            {contacts.map(({ icon, label, value, href }, i) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  className="group flex items-center gap-3 rounded-full"
+                  {...(href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}
+                >
+                  <span style={{ '--i': i } as CSSProperties} className="wire-icon grid size-11 flex-none place-items-center rounded-full">{icon}</span>
+                  <span className="min-w-0">
+                    <span className="block text-sm text-ink-soft">{label}</span>
+                    <span className="block truncate text-[0.9375rem] transition-colors duration-300 group-hover:text-mark">{value}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="flex flex-wrap justify-between gap-x-6 gap-y-1 border-t border-line py-6 text-sm text-ink-soft">
+          <p>&copy; {new Date().getFullYear()} Isaac Onodjaefe-Wanogho</p>
+          <p>Port Harcourt, Nigeria</p>
+        </div>
+      </footer>
+      <ScrollEffects />
+    </div>
+  );
 }
